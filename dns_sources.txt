@@ -1,0 +1,80 @@
+# ==============================================================================
+# Единый список источников DNS для Optimize-AiHosts.ps1 (ПК) и Gemini DNS (Android)
+# Raw URL: https://raw.githubusercontent.com/onyron/ai-dns-sources/main/dns_sources.txt
+# ==============================================================================
+# Чтобы добавить новый источник, просто допишите его с новой строки.
+# Тип определяется автоматически:
+#   - https://.../dns-query                  -> DoH (DNS-over-HTTPS)
+#   - tls://dns.example.com или просто домен -> DoT (DNS-over-TLS, порт 853)
+#   - 1.2.3.4                                -> UDP:53
+#   - https://raw.githubusercontent.com/...  -> GitHub hosts (или RelayList для catalog.txt / relays.txt)
+#
+# Необязательные префиксы: doh:, dot:, udp:, github:, relaylist:
+# Необязательные имя и флаги через "|":
+#   <адрес> | <название> | <флаги>
+# Поддерживаемые флаги (через запятую или пробел, без учёта регистра):
+#   - Both (по умолчанию, можно не писать) -> используется и на ПК (Gemini + Antigravity), и на Android (Gemini)
+#   - Gemini (или Gem)                    -> используется на Android и для Gemini-запросов на ПК
+#   - Antigravity (или AG)                -> используется ТОЛЬКО на ПК (CloudCode); Android пропускает
+#   - TrustedCC (или CC)                  -> доверенный источник для Antigravity CloudCode (Android игнорирует)
+#   - US                                  -> подсказка приоритета US-нод
+# Строки с "#" и комментарии после пробела и "#" игнорируются.
+# ==============================================================================
+
+# --- DoH (DNS-over-HTTPS) ---
+https://free.pereval.top/dns-query | Pereval Free | TrustedCC
+https://pereval.portbuddy.tech/dns-query | Pereval Legacy | TrustedCC
+https://dns2.xrock.cc/dns-query | XRock-2 | TrustedCC
+https://dns.xrock.cc/dns-query | XRock-1
+https://dns.webshiftvpn.ru/dns-query | WebShift | TrustedCC
+https://cf.dns-ai.ru/dns-query | DNS-AI CF | TrustedCC
+https://dns.dagami.ru/dns-query | Dagami | TrustedCC
+https://luma.dagami.ru/dns-query | Dagami-Luma | TrustedCC
+https://doh.dagami.ru:2053/dns-query | Dagami-2053 | TrustedCC
+https://ad.dagami.ru/dns-query | Dagami-Ad | TrustedCC
+https://lunemi.ru/dns-query | Lunemi | TrustedCC
+https://dns.magicdns.ru/dns-query | MagicDNS-DoH | US,TrustedCC
+https://dns.magicdns.ru:8443/dns-query | MagicDNS-8443 | US,TrustedCC
+https://api.magicinfo.art/rpc | MagicDNS-RPC | TrustedCC
+https://api.magicinfo.art/dns-query | MagicInfo-DoH | TrustedCC
+https://api.magicinfo.art:8443/dns-query | MagicInfo-8443 | TrustedCC
+https://dns.keyoneday.ru/dns-query | KeyOneDay | Gemini
+https://dns.wlrus.cfd/dns-query | WLrus | TrustedCC
+https://dns.zapret.moe/dns-query | Zapret.moe | TrustedCC
+https://sync.bezmezhau.com/dns-query | Bezmezhau-Sync | TrustedCC
+https://5u35p8m9i7.cloudflare-gateway.com/dns-query | Malw CF
+
+# --- DoT (DNS-over-TLS, порт 853) ---
+tls://free.pereval.top | Pereval-DoT | TrustedCC
+tls://pereval.portbuddy.tech | PerevalLeg-DoT | TrustedCC
+tls://dns2.xrock.cc | XRock2-DoT | TrustedCC
+tls://dns.xrock.cc | XRock1-DoT
+tls://dns.dagami.ru | Dagami-DoT | TrustedCC
+tls://luma.dagami.ru | DagamiLuma-DoT | TrustedCC
+tls://doh.dagami.ru | DagamiDoh-DoT | TrustedCC
+tls://dns.magicdns.ru | MagicDNS-DoT | US,TrustedCC
+tls://api.magicinfo.art | MagicInfo-DoT
+tls://dns.wlrus.cfd | WLrus-DoT | TrustedCC
+tls://sync.bezmezhau.com | BezmezhauSync-DoT | TrustedCC
+tls://dns.malw.link | MalwLink-DoT
+tls://5u35p8m9i7.cloudflare-gateway.com | MalwCF-DoT
+tls://dns.zombiez.ru | ZombieDNS-DoT | TrustedCC
+
+# --- Raw UDP:53 Smart DNS ---
+153.80.200.170 | Pereval-UDP | TrustedCC
+31.31.207.68 | WebShift-UDP | TrustedCC
+48.102.213.179 | Dagami-SWE | TrustedCC
+181.215.40.49 | Bezmezhau-1
+31.58.216.201 | Bezmezhau-2
+179.254.166.171 | Malw-DNS-1
+164.5.224.81 | Malw-DNS-2
+
+# --- GitHub hosts / RelayList ---
+https://raw.githubusercontent.com/Noktomezo/RussiaFancyLists/main/lists/hosts/smart-no-crutch.hosts | RussiaFancy
+https://raw.githubusercontent.com/ASTRACAT2022/host-DNS/main/base_hosts.txt | AstraCat-GH | TrustedCC
+https://raw.githubusercontent.com/Internet-Helper/GeoHideDNS/main/hosts/hosts | GeoHide Main
+https://raw.githubusercontent.com/Internet-Helper/GeoHideDNS/main/hosts/eu/hosts | GeoHide EU | TrustedCC
+https://raw.githubusercontent.com/Internet-Helper/GeoHideDNS/main/hosts/us/hosts | GeoHide US | US,TrustedCC
+https://raw.githubusercontent.com/ImMALWARE/dns.malw.link/master/hosts | Malw.link
+https://raw.githubusercontent.com/pirskij/RussianObhod/main/dns/hosts.ai | RussianObhod
+relaylist:https://raw.githubusercontent.com/XopoIII/chai/main/catalog.txt | Chai-Relays | TrustedCC
